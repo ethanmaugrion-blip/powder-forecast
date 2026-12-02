@@ -20,7 +20,7 @@ def get_models():
     if not all(os.path.exists(MODELS + f) for f in need):
         import gdown, glob, shutil
         os.makedirs(MODELS, exist_ok=True)
-        got = gdown.download_folder(id=DRIVE_FOLDER, output=MODELS, quiet=False, remaining_ok=True)
+        got = gdown.download_folder(id=DRIVE_FOLDER, output=MODELS, quiet=False)
         print('downloaded:', got)
         for f in need:   # gdown may put files in a subfolder named after the Drive folder
             hits = [p for p in glob.glob(MODELS + '**/' + f, recursive=True) if os.path.isfile(p)]
