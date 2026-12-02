@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{margin:0}</style>
+<title>Powder Forecast</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--disp:"Bebas Neue",Impact,sans-serif;--text:"Bebas Neue",Impact,sans-serif;--dw:400;--up:none;--ls:.01em;color-scheme:light dark;--blue:#1e4c7e;--blue2:#28598f;--ink:#fff;--mute:#bcd3ec;--sun:#ffc41f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:var(--ink);font:20px/1.35 var(--text);letter-spacing:.03em;overflow-x:clip}
+#boardTxt{font-family:var(--disp);font-weight:var(--dw)}
+h1,h2,.cap b,.facts b,.tbl td.big{font-family:var(--disp);font-weight:var(--dw);letter-spacing:var(--ls);text-transform:var(--up)}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:linear-gradient(90deg,#1d4a75 0%,#22527f 35%,rgba(34,82,127,0) 62%),linear-gradient(180deg,#3d6283 0%,#6f7f9b 45%,#8d92a6 100%)}
+.hero svg.pic{position:absolute;inset:0;width:100%;height:100%}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px))}
+h1{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1;text-shadow:0 2px 16px rgba(0,20,50,.35)}
+.cal{width:48px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cal:hover{background:rgba(255,255,255,.28)}
+.cal:focus-visible,.pop button:focus-visible,.pop input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.cap{position:absolute;z-index:2;left:max(4vw,16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 28px);text-shadow:0 2px 14px rgba(0,20,50,.45)}
+.cap b{display:block;font-size:clamp(64px,10vw,120px);line-height:.9}
+.cap span{font-size:22px;color:#e3eefa}
+.down{position:absolute;z-index:2;right:max(4vw,16px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);color:#fff;text-decoration:none;font-size:20px;opacity:.9}
+.pop{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 76px);right:max(4vw,16px,env(safe-area-inset-right,0px));width:min(300px,calc(100% - 32px));background:#fff;color:#0b1e33;border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,20,60,.35)}
+.pop label{font-size:18px;display:block;margin-bottom:6px}
+.pop .row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+.pop input{height:44px;border:1px solid #c9d8e8;border-radius:10px;padding:0 10px;font:20px "Bebas Neue",sans-serif;letter-spacing:.04em;width:100%}
+.pop button{height:44px;border:0;border-radius:10px;background:#e8f1fb;color:#0b1e33;font:24px "Bebas Neue",sans-serif;cursor:pointer}
+.pop h3{font-size:18px;margin:14px 0 6px;color:#53667a;font-weight:400;letter-spacing:.03em}
+.pop ul{list-style:none;margin:0;padding:0}
+.pop li button{width:100%;height:auto;padding:8px 10px;display:flex;justify-content:space-between;font:19px "Bebas Neue",sans-serif;letter-spacing:.03em;background:none;border-radius:8px}
+.pop li button:hover{background:#eef5fd}
+.pop p{font-size:16px;color:#53667a;margin:8px 0 0}
+.list{padding:clamp(32px,5vw,64px) max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h2{margin:0 0 6px;font-size:clamp(36px,4.6vw,52px)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:22px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-weight:400;color:var(--mute);font-size:18px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.18)}
+.tbl td{padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.12);font-size:23px}
+.tbl .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl td.r{color:var(--mute);width:2em}
+.tbl td.big{font-size:30px}
+.tbl tr.one td{color:var(--sun)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:14px;margin-top:28px}
+.facts div{background:var(--blue2);border-radius:14px;padding:16px}
+.facts b{display:block;font-size:40px;line-height:1}
+.facts span{color:var(--mute);font-size:18px}
+.foot{color:var(--mute);font-size:17px;margin-top:28px}
+@media(max-width:600px){.cap{top:calc(env(safe-area-inset-top,0px) + 92px);bottom:auto}.cap b{font-size:64px}.tbl td{font-size:20px;padding:12px 4px}.tbl td.big{font-size:26px}.tbl th{font-size:16px;padding:6px 4px}.down{display:none}}
+</style>
+</head><body>
+
+<section class="hero" aria-label="Top pick">
+  <svg class="pic" id="pic" viewBox="0 0 1024 1285" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A snowboarder in the air against a blue sky, with the top-ranked ski area printed on the bottom of the board">
+    <defs><linearGradient id="fadeG"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fade"><rect id="fadeR" width="1024" height="1285" fill="url(#fadeG)"/></mask></defs>
+    <image mask="url(#fade)" href="https://images.pexels.com/photos/36546525/pexels-photo-36546525.jpeg?auto=compress&cs=tinysrgb&w=1400" preserveAspectRatio="none" width="1024" height="1285"/>
+    <g transform="translate(336 926) rotate(52.3)">
+      <rect x="-239" y="-31" width="478" height="62" rx="12" fill="#11171b"/>
+      <text id="boardTxt" x="0" y="17" text-anchor="middle" font-size="50" fill="#ffc41f" letter-spacing="3"></text>
+    </g>
+  </svg>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="top">
+    <h1>Powder Forecast</h1>
+    <button class="cal" id="calBtn" aria-label="Change date" aria-expanded="false" aria-controls="pop">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    </button>
+  </div>
+  <div class="pop" id="pop" hidden>
+    <label for="dateIn">Morning</label>
+    <div class="row"><button id="prev" aria-label="Previous night">‹</button><input type="date" id="dateIn"><button id="next" aria-label="Next night">›</button></div>
+    <p id="snap"></p>
+    <h3>Biggest storms</h3>
+    <ul id="storms"></ul>
+  </div>
+  <div class="cap"><b id="capIn"></b><span id="capTxt"></span></div>
+  <a class="down" href="#rest">More areas ↓</a>
+</section>
+
+<section class="list" id="rest">
+  <div class="wrap">
+    <h2 id="h2">Full ranking</h2>
+    <p class="sub" id="date2"></p>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th></th><th>Area</th><th class="n">Forecast</th><th class="n">Measured</th><th class="n">8 AM temp</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="facts" id="facts"></div>
+    <p class="foot">Live forecasts update every afternoon around 2 PM; earlier nights are replays. All come from a machine-learning model that blends the HRRR, GFS and NBM weather models. Measured snow comes from SNOTEL stations. Photo: <a href="https://www.pexels.com/photo/dynamic-snowboarding-jump-in-le-grand-bornand-36546525/" style="color:inherit">Pexels</a>.</p>
+  </div>
+</section>
+
+<script>
+{
+const D={areas:[],days:[]};
+const NAMES={'A-Basin':'Arapahoe Basin','Breckenridge':'Breckenridge','Copper':'Copper','Eldora':'Eldora','Loveland':'Loveland','Winter Park':'Winter Park'};
+const SHORT={'Arapahoe Basin':'A-BASIN'};
+let dates=[];
+const $=id=>document.getElementById(id);
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+let top5=[];
+let i=0;
+function setup(){$('dateIn').min=dates[0];$('dateIn').max=dates[dates.length-1];
+$('storms').innerHTML=top5.map(s=>`<li><button data-d="${s[0]}"><span>${new Date(s[0]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span><span>${s[1].toFixed(1)} in.</span></button></li>`).join('');}
+$('storms').onclick=e=>{const b=e.target.closest('button');if(b){i=dates.indexOf(b.dataset.d);show();}};
+function nearest(v){let best=0,bd=1e18;const t=new Date(v).getTime();dates.forEach((d,k)=>{const x=Math.abs(new Date(d).getTime()-t);if(x<bd){bd=x;best=k}});return best}
+$('dateIn').onchange=e=>{if(!e.target.value)return;const k=nearest(e.target.value);$('snap').textContent=dates[k]==e.target.value?'':'No data that morning, so this is the nearest night with data.';i=k;show(true)};
+$('prev').onclick=()=>{if(i>0){i--;show()}};
+$('next').onclick=()=>{if(i<dates.length-1){i++;show()}};
+const pop=$('pop');
+$('calBtn').onclick=()=>{pop.hidden=!pop.hidden;$('calBtn').setAttribute('aria-expanded',String(!pop.hidden))};
+addEventListener('keydown',e=>{if(e.key=='Escape'){pop.hidden=true}if(e.target.tagName!='INPUT'){if(e.key=='ArrowLeft')$('prev').click();if(e.key=='ArrowRight')$('next').click()}});
+const f1=v=>v.toFixed(1)+' in.';
+function show(keepNote){
+  if(!keepNote)$('snap').textContent='';
+  const d=D.days[i];const iso=d.live?d.date:d[0];
+  const rows=d.live?d.areas.map(a=>({a:a.area,fc:a.fc,ob:a.measured,t:a.temp8,c3:a.chance3})).sort((x,y)=>y.fc-x.fc):D.areas.map((a,k)=>d[k+1]&&{a:NAMES[a],fc:d[k+1][0],ob:d[k+1][1],t:d[k+1][2]}).filter(Boolean).sort((x,y)=>y.fc-x.fc);
+  const one=rows[0];
+  $('dateIn').value=iso;
+  const bt=$('boardTxt');bt.textContent='#1 '+(SHORT[one.a]||one.a.toUpperCase());
+  bt.removeAttribute('textLength');bt.removeAttribute('lengthAdjust');
+  try{if(bt.getComputedTextLength()>440){bt.setAttribute('textLength','440');bt.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}
+  $('capIn').textContent=f1(one.fc);
+  $('capTxt').textContent='forecast at '+one.a+' by 8 AM, '+fmt(iso)+(d.live?(one.c3!=null?' · '+one.c3+'% chance of 3+ in.':''):' · replay');
+  $('date2').textContent=fmt(iso)+(d.live?' · live forecast':' · replay of a past night');
+  $('rows').innerHTML=rows.map((r,k)=>`<tr class="${k?'':'one'}"><td class="r">${k+1}</td><td class="a">${r.a}</td><td class="n big">${f1(r.fc)}</td><td class="n">${r.ob==null?'Not yet':f1(r.ob)}</td><td class="n">${r.t==null?'–':r.t+'°F'}</td></tr>`).join('');
+  const done=rows.every(r=>r.ob!=null);const mostObs=done?[...rows].sort((x,y)=>y.ob-x.ob)[0]:null;
+  const cold=rows.filter(r=>r.t!=null).sort((x,y)=>x.t-y.t)[0];
+  $('facts').innerHTML=[
+    [one.ob!=null?f1(one.ob):'Not yet','actually fell at '+one.a+(one.ob==null?' (measured after 9 AM)':'')],
+    done?[mostObs.a==one.a?'Yes':'No','did the #1 pick get the most snow?'+(mostObs.a==one.a?'':' '+mostObs.a+' did.')]:[one.c3!=null?one.c3+'%':'–','chance of 3+ in. at '+one.a],
+    [cold?cold.t+'°F':'–','coldest 8 AM temperature'+(cold?' ('+cold.a+')':'')]
+  ].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('prev').disabled=i==0;$('next').disabled=i==dates.length-1;
+  setSnow(one.fc);
+}
+const cv=$('snow'),cx=cv.getContext('2d');
+let W=0,H=0,flakes=[],target=0,t0=0,wind=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SP=[];
+for(const r of [4,8,16,30]){const c=document.createElement('canvas');c.width=c.height=r*2;const g=c.getContext('2d');const gr=g.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,r*2,r*2);SP.push(c)}
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  const asp=W/H,wide=asp>1024/1285*1.15;$('pic').setAttribute('preserveAspectRatio',wide?'xMidYMid meet':'xMidYMid slice');$('fadeR').setAttribute('fill',wide?'url(#fadeG)':'#fff')}
+function flake(top){
+  const z=Math.random()**1.8;
+  const s=1.2+z*9;
+  return{x:Math.random()*(W+200)-100,y:top?-s*2-Math.random()*40:Math.random()*H,z,s,
+    v:.35+z*1.9+Math.random()*.3,a:.35+z*.55-(z>.85?.35:0),ph:Math.random()*6.28,f:.6+Math.random()*1.2,sw:6+z*22,sp:z>.85?3:z>.55?2:z>.25?1:0}}
+function setSnow(inches){target=inches<0.5?0:Math.round(Math.min(inches,10)/10*Math.min(W*H/1800,650));while(flakes.length<target)flakes.push(flake(false))}
+function frame(t){
+  t=t||0;const dt=Math.min((t-t0)/16.7||1,3);t0=t;
+  wind=Math.sin(t/4200)*.6+Math.sin(t/1700)*.25;
+  cx.clearRect(0,0,W,H);
+  for(let k=flakes.length-1;k>=0;k--){const f=flakes[k];
+    if(!still){f.ph+=.012*f.f*dt;f.y+=f.v*dt;f.x+=(wind*(.4+f.z)+Math.sin(f.ph)*.35*f.f)*dt}
+    const x=f.x+Math.sin(f.ph*1.3)*f.sw*.15;
+    if(f.y>H+f.s*2||f.x>W+60||f.x<-60){if(flakes.length>target){flakes.splice(k,1);continue}Object.assign(f,flake(true))}
+    cx.globalAlpha=Math.max(.08,Math.min(1,f.a));
+    cx.drawImage(SP[f.sp],x-f.s,f.y-f.s,f.s*2,f.s*2)}
+  cx.globalAlpha=1;
+  if(!still)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',()=>{if(dates.length){size();show(true)}});
+Promise.all([fetch('data/replay.json').then(r=>r.json()).catch(()=>({areas:[],days:[]})),fetch('data/live.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({nights:[]}))]).then(([rp,lv])=>{
+  D.areas=rp.areas;const liveDates=new Set(lv.nights.map(n=>n.date));
+  D.days=rp.days.filter(d=>!liveDates.has(d[0])).concat(lv.nights.map(n=>Object.assign({live:true},n)));
+  D.days.sort((a,b)=>(a.live?a.date:a[0])<(b.live?b.date:b[0])?-1:1);
+  dates=D.days.map(d=>d.live?d.date:d[0]);
+  top5=D.days.filter(d=>!d.live).map(d=>[d[0],Math.max(...d.slice(1).filter(Boolean).map(v=>v[0]))]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  setup();
+  const lastLive=D.days.map((d,k)=>d.live?k:-1).filter(k=>k>=0).pop();
+  i=lastLive!=null?lastLive:dates.indexOf(top5[0][0]);
+  show();
+});
+
+if(still)frame();else requestAnimationFrame(frame);
+}
+</script>
+
+</body></html>
