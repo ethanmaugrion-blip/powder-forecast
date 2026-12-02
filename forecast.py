@@ -18,8 +18,14 @@ def get_models():
             'chance_3in_model_conf.joblib', 'chance_3in_fix_conf.joblib', 'chance_settings_conf.json',
             'snotel_stations_near_mountains.csv', 'replay.json']
     if not all(os.path.exists(MODELS + f) for f in need):
-        import gdown
-        gdown.download_folder(id=DRIVE_FOLDER, output=MODELS, quiet=True)
+        import gdown, glob, shutil
+        os.makedirs(MODELS, exist_ok=True)
+        got = gdown.download_folder(id=DRIVE_FOLDER, output=MODELS, quiet=False, remaining_ok=True)
+        print('downloaded:', got)
+        for f in need:   # gdown may put files in a subfolder named after the Drive folder
+            hits = [p for p in glob.glob(MODELS + '**/' + f, recursive=True) if os.path.isfile(p)]
+            if hits and not os.path.exists(MODELS + f):
+                shutil.move(hits[0], MODELS + f)
     missing = [f for f in need if not os.path.exists(MODELS + f)]
     if missing:
         raise SystemExit(f'model files missing after download: {missing}')
