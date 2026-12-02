@@ -1,0 +1,34 @@
+name: Nightly powder forecast
+
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 2:10 PM in Colorado winter (MST): tonight's forecast
+    - cron: '40 16 * * *'   # 9:40 AM in Colorado winter: fill in what actually fell
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Fill in what fell
+        if: github.event.schedule == '40 16 * * *'
+        run: python forecast.py --measure
+      - name: Tonight's forecast
+        if: github.event.schedule != '40 16 * * *'
+        run: python forecast.py --measure; python forecast.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || (git commit -m "Forecast update $(date -u +%Y-%m-%d)" && git push)
