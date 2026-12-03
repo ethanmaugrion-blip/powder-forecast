@@ -2,12 +2,21 @@ name: Nightly powder forecast
 
 on:
   schedule:
-    - cron: '10 21 * * *'   # 2:10 PM in Colorado winter (MST): tonight's forecast
-    - cron: '40 16 * * *'   # 9:40 AM in Colorado winter: fill in what actually fell
+    # GitHub sometimes runs scheduled jobs late or skips them, so each job has backups.
+    - cron: '40 16 * * *'   # 9:40 AM Colorado (MST): fill in what actually fell
+    - cron: '40 17 * * *'   # backup
+    - cron: '40 18 * * *'   # backup
+    - cron: '10 21 * * *'   # 2:10 PM Colorado: tonight's forecast
+    - cron: '10 22 * * *'   # backup
+    - cron: '10 23 * * *'   # backup
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: forecast
+  cancel-in-progress: false
 
 jobs:
   run:
@@ -21,14 +30,16 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
       - name: Fill in what fell
-        if: github.event.schedule == '40 16 * * *'
+        continue-on-error: true
         run: python forecast.py --measure
-      - name: Tonight's forecast
-        if: github.event.schedule != '40 16 * * *'
-        run: python forecast.py --measure; python forecast.py
+      - name: Tonight's forecast (only after the 18Z weather runs are out, ~1:30 PM Colorado)
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%H)" -ge 20 ]; then python forecast.py; else echo "Too early for tonight's forecast; skipping"; fi
       - name: Save results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
-          git diff --cached --quiet || (git commit -m "Forecast update $(date -u +%Y-%m-%d)" && git push)
+          git diff --cached --quiet || (git commit -m "Forecast update $(date -u +%Y-%m-%d)" && git pull --rebase && git push)
