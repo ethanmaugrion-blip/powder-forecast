@@ -46,6 +46,7 @@ h2{margin:0 0 6px;font-size:clamp(36px,4.6vw,52px)}
 .facts div{background:var(--blue2);border-radius:14px;padding:16px}
 .facts b{display:block;font-size:40px;line-height:1}
 .facts span{color:var(--mute);font-size:18px}
+.note{color:var(--snow,#f3f6fa);font-size:19px;line-height:1.45;max-width:760px;margin:6px 0 22px;padding-left:14px;border-left:3px solid var(--sun)}
 .foot{color:var(--mute);font-size:17px;margin-top:28px}
 @media(max-width:600px){.cap{top:calc(env(safe-area-inset-top,0px) + 92px);bottom:auto}.cap b{font-size:64px}.tbl td{font-size:20px;padding:12px 4px}.tbl td.big{font-size:26px}.tbl th{font-size:16px;padding:6px 4px}.down{display:none}}
 </style>
@@ -82,6 +83,7 @@ h2{margin:0 0 6px;font-size:clamp(36px,4.6vw,52px)}
   <div class="wrap">
     <h2 id="h2">Full ranking</h2>
     <p class="sub" id="date2"></p>
+    <p class="note">Heads up, this is an estimate, not a guarantee. It’s as good as the National Weather Service’s best forecast at calling big snow nights and better than any official forecast at picking which mountain gets the most, so use it to choose where to go, not to count on exact inches.</p>
     <div style="overflow-x:auto"><table class="tbl">
       <thead><tr><th></th><th>Area</th><th class="n">Forecast</th><th class="n">Measured</th><th class="n">8 AM temp</th></tr></thead>
       <tbody id="rows"></tbody>
