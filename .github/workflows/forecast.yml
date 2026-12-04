@@ -2,13 +2,9 @@ name: Nightly powder forecast
 
 on:
   schedule:
-    # GitHub sometimes runs scheduled jobs late or skips them, so each job has backups.
-    - cron: '40 16 * * *'   # 9:40 AM Colorado (MST): fill in what actually fell
-    - cron: '40 17 * * *'   # backup
-    - cron: '40 18 * * *'   # backup
-    - cron: '10 21 * * *'   # 2:10 PM Colorado: tonight's forecast
-    - cron: '10 22 * * *'   # backup
-    - cron: '10 23 * * *'   # backup
+    # GitHub often starts scheduled runs hours late, so this runs every hour and
+    # each run just does whatever is still missing.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,13 +25,22 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
       - run: pip install -r requirements.txt
-      - name: Fill in what fell
+      - name: Fill in what fell (skips nights already filled in)
         continue-on-error: true
         run: python forecast.py --measure
-      - name: Tonight's forecast (only after the 18Z weather runs are out, ~1:30 PM Colorado)
+      - name: Tonight's forecast (1 PM to midnight Colorado, once per night)
         continue-on-error: true
         run: |
-          H=$(date -u +%H); if [ "$H" -ge 20 ] || [ "$H" -lt 7 ]; then python forecast.py; else echo "Too early for tonight's forecast; skipping"; fi
+          H=$(date -u +%H)
+          if [ "$H" -ge 20 ] || [ "$H" -lt 7 ]; then
+            if python -c "import json,sys,pandas as pd; n=pd.Timestamp.utcnow().tz_localize(None); m=(n-pd.Timedelta(hours=7)).normalize()+pd.Timedelta(days=1); d=[x for x in json.load(open('docs/data/live.json'))['nights'] if x['date']==m.date().isoformat()]; sys.exit(0 if d and pd.Timestamp(d[0]['made_utc'])>=m-pd.Timedelta(hours=4) else 1)"; then
+              echo "Tonight's forecast is already up"
+            else
+              python forecast.py
+            fi
+          else
+            echo "Too early for tonight's forecast"
+          fi
       - name: Save results
         if: always()
         run: |
