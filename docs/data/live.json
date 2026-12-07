@@ -280,6 +280,73 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
+     "measured": 0.3,
+     "temp8": 12
+    },
+    {
+     "area": "Arapahoe Basin",
+     "key": "A-Basin",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": 8
+    },
+    {
+     "area": "Breckenridge",
+     "key": "Breckenridge",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": 12
+    },
+    {
+     "area": "Copper",
+     "key": "Copper",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": 9
+    },
+    {
+     "area": "Loveland",
+     "key": "Loveland",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": 4
+    },
+    {
+     "area": "Winter Park",
+     "key": "Winter Park",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": 13
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "model": "v6_2",
+   "made_utc": "2026-12-07 20:30",
+   "areas": [
+    {
+     "area": "Eldora",
+     "key": "Eldora",
+     "fc": 0.1,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
      "measured": null,
      "temp8": null
     },
@@ -336,5 +403,5 @@
    ]
   }
  ],
- "updated_utc": "2026-12-07 01:57"
+ "updated_utc": "2026-12-07 20:31"
 }
