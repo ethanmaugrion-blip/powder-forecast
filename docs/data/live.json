@@ -682,13 +682,70 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -4
     },
     {
      "area": "Arapahoe Basin",
      "key": "A-Basin",
      "fc": 0.1,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": -6
+    },
+    {
+     "area": "Eldora",
+     "key": "Eldora",
+     "fc": 0.1,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.3,
+     "temp8": 2
+    },
+    {
+     "area": "Winter Park",
+     "key": "Winter Park",
+     "fc": 0.1,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": -5
+    },
+    {
+     "area": "Breckenridge",
+     "key": "Breckenridge",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.3,
+     "temp8": -4
+    },
+    {
+     "area": "Copper",
+     "key": "Copper",
+     "fc": 0.0,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": 0.0,
+     "temp8": -6
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "model": "v6_2",
+   "made_utc": "2026-12-13 21:45",
+   "areas": [
+    {
+     "area": "Copper",
+     "key": "Copper",
+     "fc": 0.5,
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
@@ -698,7 +755,27 @@
     {
      "area": "Eldora",
      "key": "Eldora",
-     "fc": 0.1,
+     "fc": 0.5,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": null,
+     "temp8": null
+    },
+    {
+     "area": "Arapahoe Basin",
+     "key": "A-Basin",
+     "fc": 0.3,
+     "chance3": 0,
+     "chance6": 0,
+     "slr": 10.0,
+     "measured": null,
+     "temp8": null
+    },
+    {
+     "area": "Loveland",
+     "key": "Loveland",
+     "fc": 0.3,
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
@@ -708,7 +785,7 @@
     {
      "area": "Winter Park",
      "key": "Winter Park",
-     "fc": 0.1,
+     "fc": 0.3,
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
@@ -718,17 +795,7 @@
     {
      "area": "Breckenridge",
      "key": "Breckenridge",
-     "fc": 0.0,
-     "chance3": 0,
-     "chance6": 0,
-     "slr": 10.0,
-     "measured": null,
-     "temp8": null
-    },
-    {
-     "area": "Copper",
-     "key": "Copper",
-     "fc": 0.0,
+     "fc": 0.2,
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
@@ -738,5 +805,5 @@
    ]
   }
  ],
- "updated_utc": "2026-12-12 21:46"
+ "updated_utc": "2026-12-13 21:46"
 }
