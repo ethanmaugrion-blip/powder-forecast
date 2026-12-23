@@ -1352,8 +1352,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.3,
+     "temp8": -3
     },
     {
      "area": "Arapahoe Basin",
@@ -1362,8 +1362,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -6
     },
     {
      "area": "Breckenridge",
@@ -1372,8 +1372,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -7
     },
     {
      "area": "Loveland",
@@ -1382,8 +1382,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -3
     },
     {
      "area": "Winter Park",
@@ -1392,8 +1392,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -7
     },
     {
      "area": "Copper",
@@ -1402,11 +1402,11 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 10.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": -6
     }
    ]
   }
  ],
- "updated_utc": "2026-12-22 21:46"
+ "updated_utc": "2026-12-23 16:45"
 }
