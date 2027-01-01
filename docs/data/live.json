@@ -1955,8 +1955,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": 26
     },
     {
      "area": "Breckenridge",
@@ -1965,8 +1965,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": 26
     },
     {
      "area": "Copper",
@@ -1975,8 +1975,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": 21
     },
     {
      "area": "Eldora",
@@ -1985,8 +1985,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.3,
+     "temp8": 33
     },
     {
      "area": "Loveland",
@@ -1995,8 +1995,8 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.1,
+     "temp8": 21
     },
     {
      "area": "Winter Park",
@@ -2005,11 +2005,11 @@
      "chance3": 0,
      "chance6": 0,
      "slr": 8.0,
-     "measured": null,
-     "temp8": null
+     "measured": 0.0,
+     "temp8": 26
     }
    ]
   }
  ],
- "updated_utc": "2026-12-31 21:46"
+ "updated_utc": "2027-01-01 16:45"
 }
